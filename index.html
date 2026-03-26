@@ -236,7 +236,7 @@
     ===================================================== */
     #hero {
       position: relative;
-      min-height: 100svh;
+      min-height: 93svh;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -319,21 +319,45 @@
 
 .hero-scroll {
       position: absolute;
-      bottom: 2.5rem;
+      bottom: 2rem;
       left: 50%;
       transform: translateX(-50%);
       z-index: 1;
       background: none;
       border: none;
-      color: var(--silver-dark);
+      color: var(--silver-mid);
       cursor: pointer;
-      font-size: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.1rem;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       animation: bounce 2.2s ease-in-out infinite;
+      padding: 0.4rem 0.8rem;
+    }
+
+    .hero-scroll-chevrons {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 0.7;
+    }
+
+    .hero-scroll-chevrons span {
+      font-size: 1rem;
+      opacity: 0.6;
+    }
+
+    .hero-scroll-chevrons span:last-child {
+      opacity: 1;
     }
 
     @keyframes bounce {
-      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.5; }
-      50%       { transform: translateX(-50%) translateY(7px); opacity: 1; }
+      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.6; }
+      50%       { transform: translateX(-50%) translateY(8px); opacity: 1; }
     }
 
     /* =====================================================
@@ -913,25 +937,65 @@
     ===================================================== */
     #music-player {
       position: fixed;
-      bottom: 1.5rem;
-      left: 1.5rem;
+      top: 1.2rem;
+      right: 1.2rem;
       z-index: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .music-label {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--silver-dark);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .music-btn-wrap {
+      position: relative;
+    }
+
+    /* ring de atención — desaparece al interactuar */
+    .music-btn-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1.5px solid var(--silver-dark);
+      opacity: 0;
+      animation: attention-ring 2.4s ease-out 1.2s 4;
+    }
+
+    .music-btn-wrap.interacted::before {
+      animation: none;
+      opacity: 0;
+    }
+
+    @keyframes attention-ring {
+      0%   { opacity: 0.7; transform: scale(1); }
+      100% { opacity: 0;   transform: scale(1.55); }
     }
 
     .music-btn {
-      width: 48px;
-      height: 48px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
-      border: 1px solid var(--glass-border);
-      background: rgba(242,242,242,0.92);
+      border: 1.5px solid var(--glass-border);
+      background: rgba(242,242,242,0.95);
       color: var(--silver-mid);
       cursor: pointer;
-      font-size: 1.1rem;
+      font-size: 1.35rem;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: border-color 0.3s, color 0.3s, box-shadow 0.3s;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
     }
 
     .music-btn:hover { border-color: var(--silver-mid); color: var(--text); }
@@ -943,8 +1007,8 @@
     }
 
     @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(180,180,180,0); }
-      50%       { box-shadow: 0 0 14px 2px rgba(180,180,180,0.12); }
+      0%, 100% { box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+      50%       { box-shadow: 0 0 18px 4px rgba(140,140,140,0.22); }
     }
 
     /* =====================================================
@@ -1027,7 +1091,13 @@
     </div>
     <button class="hero-scroll"
             onclick="document.getElementById('countdown').scrollIntoView({behavior:'smooth'})"
-            aria-label="Ir al contenido">↓</button>
+            aria-label="Ir al contenido">
+      <span>deslizá</span>
+      <div class="hero-scroll-chevrons">
+        <span>&#8964;</span>
+        <span>&#8964;</span>
+      </div>
+    </button>
   </section>
 
 
@@ -1359,10 +1429,13 @@
     <audio id="bg-audio" loop>
       <source src="assets/bg-music.mp3" type="audio/mpeg">
     </audio>
-    <button class="music-btn" id="music-toggle"
-            onclick="toggleMusic()"
-            aria-label="Reproducir / pausar música de fondo"
-            title="Música">♪</button>
+    <div class="music-btn-wrap" id="music-btn-wrap">
+      <button class="music-btn" id="music-toggle"
+              onclick="toggleMusic()"
+              aria-label="Reproducir / pausar música de fondo"
+              title="Música">♪</button>
+    </div>
+    <span class="music-label">Música</span>
   </div>
 
 
@@ -1637,6 +1710,7 @@
   const musicToggle = document.getElementById('music-toggle');
 
   function toggleMusic() {
+    document.getElementById('music-btn-wrap').classList.add('interacted');
     if (bgAudio.paused) {
       bgAudio.play()
         .then(() => musicToggle.classList.add('playing'))
