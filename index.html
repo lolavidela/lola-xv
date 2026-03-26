@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mis XV · Lola — 3 de Mayo 2026">
+  <title>Mis XV · Lola</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================
+       RESET & CUSTOM PROPERTIES
+    ===================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:            #f2f2f2;
+      --bg-2:          #e8e8e8;
+      --bg-3:          #dedede;
+      --silver-light:  #222222;
+      --silver-mid:    #3a3a3a;
+      --silver-dark:   #6a6a6a;
+      --text:          #1a1a1a;
+      --glass-bg:      rgba(0,0,0,0.03);
+      --glass-border:  rgba(0,0,0,0.10);
+      --font-script:   'Great Vibes', cursive;
+      --font-body:     'Cormorant Garamond', Georgia, serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    /* =====================================================
+       SHIMMER ANIMATION
+    ===================================================== */
+    @keyframes shimmer {
+      0%   { background-position: -250% center; }
+      100% { background-position: 250% center; }
+    }
+
+    .shimmer-text {
+      background: linear-gradient(
+        100deg,
+        #222  0%,
+        #555  20%,
+        #999  38%,
+        #bbb  50%,
+        #999  62%,
+        #555  80%,
+        #222  100%
+      );
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 5s linear infinite;
+    }
+
+    /* =====================================================
+       CORNER DECORATION
+    ===================================================== */
+    .corner-deco { position: relative; }
+
+    .c-tl, .c-br {
+      position: absolute;
+      display: block;
+      width: 40px;
+      height: 40px;
+      pointer-events: none;
+    }
+
+    .c-tl {
+      top: 1.2rem;
+      left: 1.2rem;
+      border-top:  1px solid #bbb;
+      border-left: 1px solid #bbb;
+    }
+
+    .c-tl::before {
+      content: '';
+      position: absolute;
+      top: 5px; left: 5px;
+      width: 35px; height: 35px;
+      border-top:  1px solid #bbb;
+      border-left: 1px solid #bbb;
+    }
+
+    .c-br {
+      bottom: 1.2rem;
+      right:  1.2rem;
+      border-bottom: 1px solid #bbb;
+      border-right:  1px solid #bbb;
+    }
+
+    .c-br::after {
+      content: '';
+      position: absolute;
+      bottom: 5px; right: 5px;
+      width: 35px; height: 35px;
+      border-bottom: 1px solid #bbb;
+      border-right:  1px solid #bbb;
+    }
+
+    /* =====================================================
+       DIVIDER & ORNAMENTS
+    ===================================================== */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 1.5rem auto;
+      max-width: 260px;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c8c8c8, transparent);
+    }
+    .divider span { color: #c8c8c8; font-size: 0.65rem; letter-spacing: 0.2em; }
+
+    /* Ornamento con 3 estrellas y líneas — para inicios/cierres de sección */
+    .orn {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 1.2rem auto;
+      max-width: 220px;
+    }
+    .orn::before, .orn::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d0d0d0, transparent);
+    }
+    .orn span {
+      color: #c8c8c8;
+      font-size: 0.4rem;
+      letter-spacing: 0.4em;
+      padding-right: 0.4em; /* compensar letter-spacing en última letra */
+    }
+
+    /* =====================================================
+       SECTIONS
+    ===================================================== */
+    section { padding: 5rem 1.5rem; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      text-align: center;
+      font-family: var(--font-body);
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--silver-light);
+      margin-bottom: 0.4rem;
+    }
+    .section-title::before,
+    .section-title::after {
+      content: '✦';
+      font-size: 0.45rem;
+      color: #c8c8c8;
+      letter-spacing: 0;
+      flex-shrink: 0;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-family: var(--font-script);
+      font-size: 1.5rem;
+      color: var(--silver-dark);
+      margin-bottom: 3rem;
+    }
+
+    /* =====================================================
+       BUTTONS
+    ===================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--silver-light);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: background 0.3s, border-color 0.3s, color 0.3s;
+      text-decoration: none;
+      border-radius: 1px;
+    }
+    @media (hover: hover) {
+      .btn:hover {
+        background: rgba(255,255,255,0.07);
+        border-color: var(--silver-mid);
+        color: var(--silver-light);
+      }
+      .btn-primary:hover {
+        border-color: var(--silver-light);
+        box-shadow: 0 0 18px rgba(180,180,180,0.08);
+      }
+    }
+    .btn-primary {
+      border-color: var(--silver-dark);
+    }
+
+    /* =====================================================
+       GLASS CARD
+    ===================================================== */
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 2.5rem 1.5rem;
+    }
+
+    /* =====================================================
+       1. HERO
+    ===================================================== */
+    #hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      overflow: hidden;
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      font-family: var(--font-script);
+      font-size: clamp(1.9rem, 5vw, 2.4rem);
+      color: var(--silver-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-xv-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-xv-rect {
+      position: absolute;
+      left: -18%;
+      right: -18%;
+      top: 42%;
+      height: 18%;
+      background: #d8d8d8;
+      z-index: 0;
+    }
+
+    .hero-xv {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-body);
+      font-size: clamp(100px, 20vw, 200px);
+      font-weight: 300;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-name {
+      font-family: var(--font-script);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      color: var(--silver-mid);
+      line-height: 1.2;
+      margin-top: 0.3em;
+    }
+
+    .hero-date {
+      font-size: clamp(1rem, 3.5vw, 1.4rem);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--silver-light);
+      margin-top: 1.8rem;
+      white-space: nowrap;
+    }
+
+    /* =====================================================
+       DISCO BALL WATERMARK
+    ===================================================== */
+    .disco-watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .disco-watermark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.28;
+    }
+
+.hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      background: none;
+      border: none;
+      color: var(--silver-dark);
+      cursor: pointer;
+      font-size: 1.1rem;
+      animation: bounce 2.2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.5; }
+      50%       { transform: translateX(-50%) translateY(7px); opacity: 1; }
+    }
+
+    /* =====================================================
+       2. COUNTDOWN
+    ===================================================== */
+    #countdown {
+      background: var(--bg-2);
+      text-align: center;
+    }
+
+    .countdown-intro {
+      font-family: var(--font-script);
+      font-size: clamp(1.9rem, 5vw, 2.4rem);
+      color: var(--silver-dark);
+      margin-bottom: 2rem;
+    }
+
+    .countdown-grid {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: nowrap;
+    }
+
+    .countdown-item { text-align: center; min-width: 0; }
+
+    .countdown-num {
+      display: block;
+      font-family: var(--font-body);
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      font-weight: 300;
+      line-height: 1;
+    }
+
+    .countdown-label {
+      display: block;
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--silver-dark);
+      margin-top: 0.5rem;
+    }
+
+    .countdown-dot {
+      font-size: 2.5rem;
+      font-weight: 200;
+      color: var(--silver-dark);
+      line-height: 1;
+      padding-top: 0.15em;
+      align-self: flex-start;
+    }
+
+    .countdown-outro {
+      font-family: var(--font-script);
+      font-size: clamp(1.9rem, 5vw, 2.4rem);
+      color: var(--silver-dark);
+      margin-top: 2rem;
+    }
+
+    /* =====================================================
+       3. EVENT DETAILS
+    ===================================================== */
+    #details { background: var(--bg); }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.5rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .detail-card { text-align: center; }
+
+    .detail-icon {
+      display: block;
+      font-size: 2.1rem;
+      color: var(--silver-dark);
+      margin-bottom: 1.2rem;
+    }
+
+    .detail-label {
+      font-size: 0.9rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--silver-dark);
+      margin-bottom: 0.7rem;
+    }
+
+    .detail-value {
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--silver-light);
+      line-height: 1.7;
+    }
+
+    /* =====================================================
+       4. DRESS CODE
+    ===================================================== */
+    #dresscode {
+      background: var(--bg-2);
+      text-align: center;
+    }
+
+    .dresscode-badge {
+      display: inline-block;
+      padding: 0.55rem 2.2rem;
+      border: 1px solid var(--silver-dark);
+      font-size: 0.75rem;
+      letter-spacing: 0.55em;
+      text-transform: uppercase;
+      color: var(--silver-light);
+      margin: 0.5rem 0;
+    }
+
+    /* =====================================================
+       5. GALLERY
+    ===================================================== */
+    #gallery {
+      background: var(--bg);
+      padding: 3rem 0;
+    }
+
+    .gallery-wrapper {
+      position: relative;
+      overflow: hidden;
+      margin-top: 2rem;
+    }
+
+    .gallery-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+
+    .gallery-slide {
+      flex: 0 0 calc(100% / 3);
+      min-width: calc(100% / 3);
+      padding: 0 4px;
+    }
+
+    @media (max-width: 768px) {
+      .gallery-slide { flex: 0 0 82%; min-width: 82%; }
+    }
+
+    .gallery-img-wrap {
+      aspect-ratio: 3/4;
+      background: var(--bg-3);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-img-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #d0d0d0 0%, #c0c0c0 100%);
+    }
+
+    .gallery-img-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%);
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-img-wrap:hover img { transform: scale(1.04); }
+
+    .gallery-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(255,255,255,0.6);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .gallery-ph {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #aaa;
+      pointer-events: none;
+    }
+
+    .gallery-ph-num {
+      font-family: var(--font-script);
+      font-size: 2.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .gallery-ph-text {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .gallery-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 1.5rem 1.5rem 0;
+    }
+
+    .gallery-nav-btn {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--glass-border);
+      background: none;
+      color: var(--silver-mid);
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .gallery-nav-btn:hover { border-color: var(--silver-mid); color: var(--text); }
+
+    .gallery-dots {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .gallery-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--silver-dark);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .gallery-dot.active {
+      background: var(--silver-light);
+      width: 18px;
+      border-radius: 3px;
+    }
+
+    /* =====================================================
+       6. MAP
+    ===================================================== */
+    #map-section { background: var(--bg-2); }
+
+    .map-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 340px;
+      border: 1px solid var(--glass-border);
+      overflow: hidden;
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: grayscale(100%) brightness(0.85) contrast(1.05);
+    }
+
+    .map-info {
+      text-align: center;
+      margin-top: 1.8rem;
+    }
+
+    .map-venue {
+      font-size: 1.15rem;
+      color: var(--silver-light);
+      margin-bottom: 0.3rem;
+    }
+
+    .map-addr {
+      font-size: 0.9rem;
+      color: var(--silver-dark);
+      margin-bottom: 1.2rem;
+    }
+
+    /* =====================================================
+       7. GIFTS
+    ===================================================== */
+    #gifts {
+      background: var(--bg);
+      text-align: center;
+    }
+
+    .gifts-text {
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--silver-mid);
+      max-width: 540px;
+      margin: 0 auto 2rem;
+      line-height: 1.9;
+    }
+
+    .alias-box {
+      display: none;
+      margin: 1.5rem auto 0;
+      padding: 1.5rem 2.5rem;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      max-width: 280px;
+    }
+
+    .alias-box.visible { display: block; }
+
+    .alias-label {
+      font-size: 0.9rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--silver-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .alias-value {
+      font-size: 1.8rem;
+      color: var(--silver-light);
+      letter-spacing: 0.08em;
+    }
+
+    .alias-copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .alias-copy-btn {
+      background: none;
+      border: 1px solid var(--glass-border);
+      color: var(--silver-dark);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.9rem;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .alias-copy-btn.copied {
+      border-color: #888;
+      color: #333;
+    }
+
+    /* =====================================================
+       8. CTA
+    ===================================================== */
+    #cta {
+      background: var(--bg-2);
+      text-align: center;
+    }
+
+    .cta-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .cta-btns .btn {
+      min-width: 230px;
+      justify-content: center;
+      padding: 1.1rem 2.5rem;
+      font-size: 1.05rem;
+    }
+
+    /* =====================================================
+       9. CALENDAR
+    ===================================================== */
+    #calendar-section {
+      background: var(--bg);
+      text-align: center;
+    }
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+    #footer {
+      background: var(--bg);
+      padding: 4.5rem 1.5rem;
+      text-align: center;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .footer-love {
+      font-family: var(--font-script);
+      font-size: 1.7rem;
+      color: var(--silver-mid);
+    }
+
+    .footer-sign {
+      font-family: var(--font-script);
+      font-size: 1.2rem;
+      color: var(--silver-dark);
+      margin: 0.3rem 0;
+    }
+
+    .footer-year {
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      color: #bbb;
+      text-transform: uppercase;
+      margin-top: 1.5rem;
+    }
+
+    /* =====================================================
+       MODALS
+    ===================================================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: #f7f7f7;
+      border: 1px solid var(--glass-border);
+      max-width: 460px;
+      width: 100%;
+      padding: 2.5rem;
+      position: relative;
+      max-height: 90svh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      color: var(--silver-dark);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+    .modal-close:hover { color: var(--text); }
+
+    .modal-title {
+      font-family: var(--font-script);
+      font-size: 2.2rem;
+      color: var(--silver-light);
+      margin-bottom: 0.2rem;
+    }
+
+    .modal-sub {
+      font-size: 0.82rem;
+      color: var(--silver-dark);
+      letter-spacing: 0.04em;
+      margin-bottom: 2rem;
+    }
+
+    .form-group { margin-bottom: 1.1rem; }
+
+    .form-label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #333;
+      margin-bottom: 0.45rem;
+    }
+
+    .form-opt {
+      font-style: italic;
+      font-size: 0.7rem;
+      color: #555;
+      margin-left: 0.4rem;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--glass-border);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      padding: 0.75rem 1rem;
+      outline: none;
+      border-radius: 0;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--silver-mid); }
+    .form-input::placeholder, .form-textarea::placeholder { color: #888; font-style: italic; }
+    .form-textarea { resize: vertical; min-height: 85px; }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 1rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--silver-dark);
+      color: var(--silver-light);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .form-submit:hover:not(:disabled) {
+      background: rgba(255,255,255,0.09);
+      border-color: var(--silver-light);
+    }
+    .form-submit:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .form-decline {
+      display: block;
+      width: 100%;
+      margin-top: 0.6rem;
+      padding: 1rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--silver-dark);
+      color: var(--silver-light);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .form-decline:hover {
+      background: rgba(255,255,255,0.09);
+      border-color: var(--silver-light);
+    }
+
+    .form-error {
+      display: none;
+      color: #cc8888;
+      font-size: 0.82rem;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+    .form-error.visible { display: block; }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 0 1rem;
+    }
+    .form-success.visible { display: block; }
+
+    .success-icon  { font-size: 2.2rem; margin-bottom: 1rem; color: var(--silver-mid); }
+    .success-title { font-family: var(--font-script); font-size: 2rem; color: var(--silver-light); margin-bottom: 0.5rem; }
+    .success-text  { font-size: 0.9rem; color: var(--silver-dark); line-height: 1.7; }
+
+    /* =====================================================
+       MUSIC PLAYER
+    ===================================================== */
+    #music-player {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      z-index: 500;
+    }
+
+    .music-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: rgba(242,242,242,0.92);
+      color: var(--silver-mid);
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.3s, color 0.3s, box-shadow 0.3s;
+      backdrop-filter: blur(8px);
+    }
+
+    .music-btn:hover { border-color: var(--silver-mid); color: var(--text); }
+
+    .music-btn.playing {
+      border-color: var(--silver-light);
+      color: var(--silver-light);
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(180,180,180,0); }
+      50%       { box-shadow: 0 0 14px 2px rgba(180,180,180,0.12); }
+    }
+
+    /* =====================================================
+       STICKY MOBILE CTA
+    ===================================================== */
+    .sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      inset-inline: 0;
+      z-index: 400;
+      padding: 0.7rem 1rem;
+      background: rgba(242,242,242,0.97);
+      border-top: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      gap: 0.6rem;
+    }
+
+    @media (max-width: 600px) { .sticky-cta { display: flex; } }
+
+    .sticky-cta .btn {
+      flex: 1;
+      justify-content: center;
+      padding: 0.8rem 0.5rem;
+      font-size: 0.88rem;
+    }
+
+    /* =====================================================
+       TOAST
+    ===================================================== */
+    #toast {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: #f0f0f0;
+      border: 1px solid var(--glass-border);
+      color: var(--silver-light);
+      padding: 0.7rem 1.6rem;
+      font-size: 0.88rem;
+      letter-spacing: 0.05em;
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.4s, transform 0.4s;
+    }
+
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* =====================================================
+       ACCESSIBILITY
+    ===================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      .shimmer-text { animation: none; }
+      *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       1. HERO
+  ══════════════════════════════════════ -->
+  <section id="hero" class="corner-deco">
+    <i class="c-tl" aria-hidden="true"></i><i class="c-br" aria-hidden="true"></i>
+    <div class="disco-watermark" aria-hidden="true">
+      <img src="assets/disco-ball.png" alt="">
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Te invito a celebrar mis</p>
+      <div class="hero-xv-wrap">
+        <div class="hero-xv-rect"></div>
+        <div class="hero-xv shimmer-text">XV</div>
+      </div>
+      <h1 class="hero-name">Lola</h1>
+      <div class="orn" style="margin-top:1.5rem;"><span>✦ ✦ ✦</span></div>
+      <p class="hero-date">3 &nbsp;·&nbsp; Mayo &nbsp;·&nbsp; 2026 &nbsp;&nbsp;|&nbsp;&nbsp; 21:00 hs</p>
+      <div class="divider" style="margin-top:1.2rem;"><span>✦</span></div>
+    </div>
+    <button class="hero-scroll"
+            onclick="document.getElementById('countdown').scrollIntoView({behavior:'smooth'})"
+            aria-label="Ir al contenido">↓</button>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       2. COUNTDOWN
+  ══════════════════════════════════════ -->
+  <section id="countdown" class="corner-deco">
+    <i class="c-tl" aria-hidden="true"></i><i class="c-br" aria-hidden="true"></i>
+    <div class="orn"><span>✦ ✦ ✦</span></div>
+    <p class="countdown-intro">Faltan solo...</p>
+    <div class="countdown-grid">
+      <div class="countdown-item">
+        <span class="countdown-num shimmer-text" id="cd-days">00</span>
+        <span class="countdown-label">Días</span>
+      </div>
+      <span class="countdown-dot">·</span>
+      <div class="countdown-item">
+        <span class="countdown-num shimmer-text" id="cd-hours">00</span>
+        <span class="countdown-label">Horas</span>
+      </div>
+      <span class="countdown-dot">·</span>
+      <div class="countdown-item">
+        <span class="countdown-num shimmer-text" id="cd-mins">00</span>
+        <span class="countdown-label">Minutos</span>
+      </div>
+      <span class="countdown-dot">·</span>
+      <div class="countdown-item">
+        <span class="countdown-num shimmer-text" id="cd-secs">00</span>
+        <span class="countdown-label">Segundos</span>
+      </div>
+    </div>
+    <div class="orn"><span>✦ ✦ ✦</span></div>
+    <p class="countdown-outro">para el gran día</p>
+    <div class="cta-btns" style="margin-top: 2.5rem;">
+      <button class="btn btn-primary" onclick="openModal('modal-rsvp')">
+        ♡ &nbsp;Confirmar Asistencia
+      </button>
+      <button class="btn" onclick="openModal('modal-music')">
+        ♪ &nbsp;Sugerir una Canción
+      </button>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       3. EVENT DETAILS
+  ══════════════════════════════════════ -->
+  <section id="details" class="corner-deco">
+    <i class="c-tl" aria-hidden="true"></i><i class="c-br" aria-hidden="true"></i>
+    <div class="disco-watermark" aria-hidden="true"><img src="assets/disco-ball.png" alt=""></div>
+    <h2 class="section-title">El Evento</h2>
+    <p class="section-subtitle">Una noche para recordar</p>
+    <div class="details-grid">
+
+      <div class="glass-card detail-card">
+        <span class="detail-icon">◈</span>
+        <p class="detail-label">Fecha &amp; Hora</p>
+        <p class="detail-value">
+          Domingo, 3 de Mayo de 2026<br>
+          21:00 hs · hasta las 5:00 hs
+        </p>
+      </div>
+
+      <!-- REPLACE: Si hay ceremonia religiosa/civil, completar y descomentar esta tarjeta
+      <div class="glass-card detail-card">
+        <span class="detail-icon">✦</span>
+        <p class="detail-label">Ceremonia</p>
+        <p class="detail-value">
+          Nombre de la Iglesia<br>
+          Dirección, Ciudad
+        </p>
+      </div>
+      -->
+
+      <div class="glass-card detail-card">
+        <span class="detail-icon">◇</span>
+        <p class="detail-label">Fiesta</p>
+        <p class="detail-value">
+          Jano's Hipódromo<br>
+          Av. 44 &amp; 115, La Plata<br>
+          Buenos Aires
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       4. DRESS CODE
+  ══════════════════════════════════════ -->
+  <section id="dresscode">
+    <div class="orn"><span>✦ ✦ ✦</span></div>
+    <h2 class="section-title">Dress Code</h2>
+    <div class="dresscode-badge">Elegante</div>
+    <!-- REPLACE: Agregar nota si hay colores a evitar, por ejemplo: -->
+    <!-- <p style="margin-top:1rem; font-size:0.9rem; color:var(--silver-dark); font-style:italic;">Por favor, evitar el blanco</p> -->
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       5. GALLERY
+  ══════════════════════════════════════ -->
+  <section id="gallery">
+    <div class="disco-watermark" aria-hidden="true"><img src="assets/disco-ball.png" alt=""></div>
+
+    <div class="gallery-wrapper">
+      <div class="gallery-track" id="gallery-track">
+
+        <!-- REPLACE: Colocar fotos reales en assets/gallery-1.jpg ... assets/gallery-6.jpg -->
+
+        <div class="gallery-slide">
+          <div class="gallery-img-wrap">
+            <img src="assets/gallery-1.jpg" alt="Lola" onerror="this.style.display='none'">
+            <div class="gallery-ph"><span class="gallery-ph-num">1</span><span class="gallery-ph-text">Tu foto aquí</span></div>
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img-wrap">
+            <img src="assets/gallery-2.jpg" alt="Lola" onerror="this.style.display='none'">
+            <div class="gallery-ph"><span class="gallery-ph-num">2</span><span class="gallery-ph-text">Tu foto aquí</span></div>
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img-wrap">
+            <img src="assets/gallery-3.jpg" alt="Lola" onerror="this.style.display='none'">
+            <div class="gallery-ph"><span class="gallery-ph-num">3</span><span class="gallery-ph-text">Tu foto aquí</span></div>
+          </div>
+        </div>
+
+        <div class="gallery-slide">
+          <div class="gallery-img-wrap">
+            <img src="assets/gallery-4.jpg" alt="Lola" onerror="this.style.display='none'">
+            <div class="gallery-ph"><span class="gallery-ph-num">4</span><span class="gallery-ph-text">Tu foto aquí</span></div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+
+    <div class="gallery-controls">
+      <button class="gallery-nav-btn" id="gallery-prev" aria-label="Anterior">←</button>
+      <div class="gallery-dots" id="gallery-dots"></div>
+      <button class="gallery-nav-btn" id="gallery-next" aria-label="Siguiente">→</button>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       6. MAP
+  ══════════════════════════════════════ -->
+  <section id="map-section">
+    <h2 class="section-title">Cómo llegar</h2>
+    <p class="section-subtitle">Te esperamos aquí</p>
+
+    <div class="map-inner">
+      <div class="map-frame">
+        <!--
+          REPLACE: Ir a Google Maps, buscar "Jano's Hipódromo La Plata",
+          click "Compartir" → "Insertar un mapa" → copiar el <iframe> y pegarlo acá.
+          El iframe de abajo es aproximado y puede no mostrar el lugar exacto.
+        -->
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3272.099668281543!2d-57.949166332351176!3d-34.903948224921976!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95a2e7fdb37d43cf%3A0x94184f128429c657!2sJano&#39;s%20Hip%C3%B3dromo%20de%20La%20Plata!5e0!3m2!1sen!2sar!4v1774493332578!5m2!1sen!2sar" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="map-info">
+        <p class="map-venue">Jano's Hipódromo</p>
+        <p class="map-addr">Av. 44 &amp; 115, B1900 La Plata, Buenos Aires</p>
+        <a class="btn btn-primary"
+           href="https://maps.app.goo.gl/eZZe6CXz2WFQ611Y8"
+           target="_blank" rel="noopener noreferrer">
+          ↗ &nbsp;Abrir en Google Maps
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       7. GIFTS
+  ══════════════════════════════════════ -->
+  <section id="gifts" class="corner-deco">
+    <i class="c-tl" aria-hidden="true"></i><i class="c-br" aria-hidden="true"></i>
+    <div class="disco-watermark" aria-hidden="true"><img src="assets/disco-ball.png" alt=""></div>
+    <h2 class="section-title">Regalos</h2>
+    <p class="section-subtitle">Con cariño</p>
+    <div class="orn"><span>✦ ✦ ✦</span></div>
+    <p class="gifts-text">
+      Tu presencia es el mejor regalo.<br>
+      Pero si querés hacerme uno, acá te dejo cómo.
+    </p>
+    <button class="btn btn-primary" id="alias-toggle-btn" onclick="toggleAlias()">
+      ✦ &nbsp;Ver alias
+    </button>
+    <div class="alias-box" id="alias-box">
+      <p class="alias-label">Alias</p>
+      <div class="alias-copy-row">
+        <!-- REPLACE: Reemplazar con el alias real -->
+        <p class="alias-value">lolaa.videla.</p>
+        <button class="alias-copy-btn" id="alias-copy-btn" onclick="copyAlias()">Copiar</button>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- ══════════════════════════════════════
+       9. CALENDAR
+  ══════════════════════════════════════ -->
+  <section id="calendar-section">
+    <h2 class="section-title">Agendalo</h2>
+    <p class="section-subtitle">Para no olvidarlo</p>
+    <a class="btn btn-primary"
+       href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mis+XV+%C2%B7+Lola&dates=20260503T210000/20260504T050000&details=%C2%A1La+fiesta+de+los+XV+de+Lola%21&location=Jano%27s+Hip%C3%B3dromo%2C+Av.+44+%26+115%2C+La+Plata%2C+Buenos+Aires"
+       target="_blank" rel="noopener noreferrer">
+      ◈ &nbsp;Agregar al calendario
+    </a>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer id="footer">
+    <div class="orn"><span>✦ ✦ ✦</span></div>
+    <p class="footer-love">Con todo mi amor,</p>
+    <p class="footer-sign">Lola &amp; Familia</p>
+    <div class="divider"><span>✦</span></div>
+    <p class="footer-year">2026</p>
+  </footer>
+
+
+  <!-- ══════════════════════════════════════
+       MODAL — RSVP
+  ══════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-rsvp" onclick="overlayClick(event,'modal-rsvp')">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rsvp-title">
+      <button class="modal-close" onclick="closeModal('modal-rsvp')" aria-label="Cerrar">×</button>
+
+      <div id="rsvp-form-wrap">
+        <h2 class="modal-title" id="rsvp-title">¿Vas a venir?</h2>
+        <!-- REPLACE: Ajustar fecha límite de confirmación -->
+        <p class="modal-sub">Confirmá tu asistencia antes del 18 de Abril</p>
+
+        <form id="rsvp-form" onsubmit="submitRSVP(event)" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="rsvp-name">Tu nombre *</label>
+            <input class="form-input" type="text" id="rsvp-name"
+                   required maxlength="100" placeholder="Nombre y apellido" autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rsvp-msg">
+              Mensaje para Lola <span class="form-opt">(opcional)</span>
+            </label>
+            <textarea class="form-textarea" id="rsvp-msg"
+                      maxlength="300" placeholder="Escribí algo bonito..."></textarea>
+          </div>
+          <p class="form-error" id="rsvp-error">Hubo un error. Por favor intentá de nuevo.</p>
+          <button type="submit" class="form-submit" id="rsvp-btn">¡Confirmo que voy! &nbsp;✦</button>
+          <button type="button" class="form-decline" id="rsvp-decline-btn" onclick="submitDecline()">No podré ir</button>
+        </form>
+      </div>
+
+      <div class="form-success" id="rsvp-success">
+        <div class="success-icon">✦</div>
+        <p class="success-title">¡Gracias!</p>
+        <p class="success-text">Tu confirmación fue recibida.<br>¡Te esperamos el 3 de Mayo!</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       MODAL — MÚSICA
+  ══════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-music" onclick="overlayClick(event,'modal-music')">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="music-title">
+      <button class="modal-close" onclick="closeModal('modal-music')" aria-label="Cerrar">×</button>
+
+      <div id="music-form-wrap">
+        <h2 class="modal-title" id="music-title">¿Qué canción no puede faltar?</h2>
+        <p class="modal-sub">Sugerí una canción para la fiesta</p>
+
+        <form id="music-form" onsubmit="submitMusic(event)" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="music-name">Tu nombre *</label>
+            <input class="form-input" type="text" id="music-name"
+                   required maxlength="50" placeholder="Tu nombre">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="music-song">Canción *</label>
+            <input class="form-input" type="text" id="music-song"
+                   required maxlength="100" placeholder="Nombre de la canción">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="music-artist">Artista *</label>
+            <input class="form-input" type="text" id="music-artist"
+                   required maxlength="100" placeholder="Nombre del artista">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="music-link">
+              Link de Spotify o YouTube <span class="form-opt">(opcional)</span>
+            </label>
+            <input class="form-input" type="url" id="music-link"
+                   maxlength="300" placeholder="https://open.spotify.com/...">
+          </div>
+          <p class="form-error" id="music-error">Hubo un error. Por favor intentá de nuevo.</p>
+          <button type="submit" class="form-submit" id="music-btn">Sugerir canción &nbsp;♪</button>
+        </form>
+      </div>
+
+      <div class="form-success" id="music-success">
+        <div class="success-icon">♪</div>
+        <p class="success-title">¡Gracias!</p>
+        <p class="success-text">Tu canción fue anotada.<br>¡Nos vemos en la pista!</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       MUSIC PLAYER (fixed bottom-left)
+  ══════════════════════════════════════ -->
+  <div id="music-player">
+    <!-- REPLACE: Reemplazar assets/bg-music.mp3 con la canción elegida -->
+    <audio id="bg-audio" loop>
+      <source src="assets/bg-music.mp3" type="audio/mpeg">
+    </audio>
+    <button class="music-btn" id="music-toggle"
+            onclick="toggleMusic()"
+            aria-label="Reproducir / pausar música de fondo"
+            title="Música">♪</button>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       STICKY CTA — mobile only
+  ══════════════════════════════════════ -->
+  <div class="sticky-cta" role="complementary" aria-label="Acciones rápidas">
+    <button class="btn btn-primary" onclick="openModal('modal-rsvp')">♡ Confirmar</button>
+    <button class="btn"             onclick="openModal('modal-music')">♪ Canción</button>
+  </div>
+
+
+  <!-- TOAST -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+
+  <!-- ══════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════ -->
+  <script>
+  'use strict';
+
+  /* ====================================================
+     CONFIGURATION
+     REPLACE: Una vez que tengas la URL del Apps Script,
+     reemplazá el valor de APPS_SCRIPT_URL.
+  ==================================================== */
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx3Crwjh-bzizKflVcE5caH60Le6PUTtto-S_rMCUPXUqYNRL6b03Xayf8DP5Bp5yX6PA/exec';
+
+  /* ====================================================
+     COUNTDOWN
+     REPLACE: Ajustar si cambia la fecha del evento
+  ==================================================== */
+  const EVENT_DATE = new Date('2026-05-03T21:00:00-03:00');
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function updateCountdown() {
+    const diff = EVENT_DATE - Date.now();
+    if (diff <= 0) {
+      ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id => {
+        document.getElementById(id).textContent = '00';
+      });
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-days').textContent  = pad(d);
+    document.getElementById('cd-hours').textContent = pad(h);
+    document.getElementById('cd-mins').textContent  = pad(m);
+    document.getElementById('cd-secs').textContent  = pad(s);
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+
+  /* ====================================================
+     GALLERY CAROUSEL
+  ==================================================== */
+  (function () {
+    const track  = document.getElementById('gallery-track');
+    const slides = Array.from(track.querySelectorAll('.gallery-slide'));
+    const dotsEl = document.getElementById('gallery-dots');
+    let cur = 0, spv, max;
+
+    function spv_now() { return window.innerWidth <= 768 ? 1 : 3; }
+
+    function buildDots() {
+      dotsEl.innerHTML = '';
+      for (let i = 0; i <= max; i++) {
+        const b = document.createElement('button');
+        b.className = 'gallery-dot' + (i === cur ? ' active' : '');
+        b.setAttribute('aria-label', 'Foto ' + (i + 1));
+        b.addEventListener('click', () => go(i));
+        dotsEl.appendChild(b);
+      }
+    }
+
+    function go(idx) {
+      cur = Math.max(0, Math.min(idx, max));
+      track.style.transform = `translateX(-${cur * slides[0].offsetWidth}px)`;
+      dotsEl.querySelectorAll('.gallery-dot').forEach((d, i) =>
+        d.classList.toggle('active', i === cur));
+    }
+
+    function setup() {
+      spv = spv_now();
+      max = slides.length - spv;
+      if (cur > max) cur = max;
+      buildDots();
+      go(cur);
+    }
+
+    document.getElementById('gallery-prev').addEventListener('click', () => go(cur - 1));
+    document.getElementById('gallery-next').addEventListener('click', () => go(cur + 1));
+
+    let tx = 0;
+    track.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend',   e => {
+      const dx = e.changedTouches[0].clientX - tx;
+      if (Math.abs(dx) > 40) go(dx < 0 ? cur + 1 : cur - 1);
+    });
+
+    window.addEventListener('resize', setup);
+    setup();
+
+    // Hide placeholder when real image loads
+    slides.forEach(slide => {
+      const img = slide.querySelector('img');
+      const ph  = slide.querySelector('.gallery-ph');
+      if (!img || !ph) return;
+      const hide = () => { if (img.naturalWidth > 0) ph.style.opacity = '0'; };
+      img.addEventListener('load', hide);
+      hide();
+    });
+  })();
+
+  /* ====================================================
+     MODALS
+  ==================================================== */
+  function openModal(id) {
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function overlayClick(e, id) {
+    if (e.target === e.currentTarget) closeModal(id);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape')
+      document.querySelectorAll('.modal-overlay.open').forEach(m => closeModal(m.id));
+  });
+
+  /* ====================================================
+     ALIAS TOGGLE
+  ==================================================== */
+  function toggleAlias() {
+    const box = document.getElementById('alias-box');
+    const btn = document.getElementById('alias-toggle-btn');
+    const open = box.classList.toggle('visible');
+    btn.textContent = open ? '✦  Ocultar alias' : '✦  Ver alias';
+  }
+
+  function copyAlias() {
+    const alias = 'lolaa.videla.';
+    navigator.clipboard.writeText(alias).then(() => {
+      const btn = document.getElementById('alias-copy-btn');
+      btn.textContent = '¡Copiado!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copiar';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  /* ====================================================
+     TOAST
+  ==================================================== */
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  /* ====================================================
+     FORM HELPERS
+  ==================================================== */
+  async function postForm(payload) {
+    const devMode = !APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('REPLACE');
+    if (devMode) {
+      // Simula éxito en modo desarrollo
+      await new Promise(r => setTimeout(r, 700));
+      return;
+    }
+    const params = new URLSearchParams({ data: JSON.stringify(payload) });
+    await fetch(`${APPS_SCRIPT_URL}?${params}`, {
+      method: 'GET',
+      mode:   'no-cors',
+    });
+  }
+
+  async function submitRSVP(e) {
+    e.preventDefault();
+    const btn = document.getElementById('rsvp-btn');
+    const err = document.getElementById('rsvp-error');
+    err.classList.remove('visible');
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    try {
+      await postForm({
+        form_type:  'rsvp',
+        asistencia: 'SI',
+        name:       document.getElementById('rsvp-name').value.trim(),
+        message:    document.getElementById('rsvp-msg').value.trim(),
+        timestamp:  new Date().toISOString(),
+      });
+      document.getElementById('rsvp-form-wrap').style.display = 'none';
+      document.getElementById('rsvp-success').classList.add('visible');
+    } catch (_) {
+      err.classList.add('visible');
+      btn.disabled = false;
+      btn.textContent = '¡Confirmo que voy! ✦';
+    }
+  }
+
+  async function submitDecline() {
+    const name = document.getElementById('rsvp-name').value.trim();
+    const declineBtn = document.getElementById('rsvp-decline-btn');
+    const err = document.getElementById('rsvp-error');
+    err.classList.remove('visible');
+    declineBtn.disabled = true;
+    declineBtn.textContent = 'Enviando...';
+
+    try {
+      await postForm({
+        form_type:  'rsvp',
+        asistencia: 'NO',
+        name:       name,
+        message:    document.getElementById('rsvp-msg').value.trim(),
+        timestamp:  new Date().toISOString(),
+      });
+      document.getElementById('rsvp-form-wrap').style.display = 'none';
+      document.getElementById('rsvp-success').classList.add('visible');
+    } catch (_) {
+      err.classList.add('visible');
+      declineBtn.disabled = false;
+      declineBtn.textContent = 'No podré ir';
+    }
+  }
+
+  async function submitMusic(e) {
+    e.preventDefault();
+    const btn = document.getElementById('music-btn');
+    const err = document.getElementById('music-error');
+    err.classList.remove('visible');
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    try {
+      await postForm({
+        form_type: 'music',
+        name:      document.getElementById('music-name').value.trim(),
+        song:      document.getElementById('music-song').value.trim(),
+        artist:    document.getElementById('music-artist').value.trim(),
+        link:      document.getElementById('music-link').value.trim(),
+        timestamp: new Date().toISOString(),
+      });
+      document.getElementById('music-form-wrap').style.display = 'none';
+      document.getElementById('music-success').classList.add('visible');
+    } catch (_) {
+      err.classList.add('visible');
+      btn.disabled = false;
+      btn.textContent = 'Sugerir canción ♪';
+    }
+  }
+
+  /* ====================================================
+     BACKGROUND MUSIC
+  ==================================================== */
+  const bgAudio   = document.getElementById('bg-audio');
+  const musicToggle = document.getElementById('music-toggle');
+
+  function toggleMusic() {
+    if (bgAudio.paused) {
+      bgAudio.play()
+        .then(() => musicToggle.classList.add('playing'))
+        .catch(() => {}); // blocked by browser — user must interact first
+    } else {
+      bgAudio.pause();
+      musicToggle.classList.remove('playing');
+    }
+  }
+
+  </script>
+</body>
+</html>
