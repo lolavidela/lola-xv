@@ -1709,12 +1709,31 @@
   const bgAudio   = document.getElementById('bg-audio');
   const musicToggle = document.getElementById('music-toggle');
 
+  function startMusic() {
+    bgAudio.play()
+      .then(() => {
+        musicToggle.classList.add('playing');
+        document.getElementById('music-btn-wrap').classList.add('interacted');
+      })
+      .catch(() => {});
+  }
+
+  // Intento automático al cargar
+  startMusic();
+
+  // Si el browser bloqueó el autoplay, arranca en el primer gesto del usuario
+  function onFirstInteraction() {
+    if (bgAudio.paused) startMusic();
+    document.removeEventListener('touchstart', onFirstInteraction);
+    document.removeEventListener('click',      onFirstInteraction);
+  }
+  document.addEventListener('touchstart', onFirstInteraction, { once: true });
+  document.addEventListener('click',      onFirstInteraction, { once: true });
+
   function toggleMusic() {
     document.getElementById('music-btn-wrap').classList.add('interacted');
     if (bgAudio.paused) {
-      bgAudio.play()
-        .then(() => musicToggle.classList.add('playing'))
-        .catch(() => {}); // blocked by browser — user must interact first
+      startMusic();
     } else {
       bgAudio.pause();
       musicToggle.classList.remove('playing');
